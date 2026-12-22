@@ -18,6 +18,7 @@ func Run(args []string) error {
 	src := fs.String("src", "", "Source path")
 	dst := fs.String("dst", "", "Destination path")
 	dryRun := fs.Bool("dry-run", false, "Show plan only")
+	checksum := fs.Bool("checksum", false, "Compare file contents using SHA-256")
 
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
@@ -27,6 +28,7 @@ func Run(args []string) error {
 		Source:      *src,
 		Destination: *dst,
 		DryRun:      *dryRun,
+		Checksum:    *checksum,
 	})
 
 	if err != nil {
